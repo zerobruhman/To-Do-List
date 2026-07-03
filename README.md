@@ -120,7 +120,6 @@ switch ($action) {
         case "todo-edit":
             $todo->updateTodo();
             break;
-            //hanya bisa lewat method POST!
 }
 ```
 
