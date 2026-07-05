@@ -3,7 +3,9 @@ require_once __DIR__ . "/../../../core/CSRF.php";
 $todos = $todos ?? [];
 $error = $error ?? null;
 $selesai   = count(array_filter($todos, fn($t) => $t['status'] === 'selesai'));
-$pending   = $totalTodos ?? '' - $selesai;
+$pending   = ($totalTodos ?? 0) - $selesai;
+$totalPages = $totalPages ?? 0;
+$page = $page ?? 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -147,7 +149,23 @@ $pending   = $totalTodos ?? '' - $selesai;
             <?php endforeach; ?>
         <?php endif; ?>
     </div>
+    <?php if ($totalPages > 1): ?>
+    <div class="pagination">
+        <?php if ($page > 1): ?>
+            <a href="index.php?action=todo&page=<?= $page - 1 ?>" class="page-btn">← Prev</a>
+        <?php else: ?>
+            <span class="page-btn disabled">← Prev</span>
+        <?php endif; ?>
 
+        <span class="page-info">Halaman <?= $page ?> dari <?= $totalPages ?></span>
+
+        <?php if ($page < $totalPages): ?>
+            <a href="index.php?action=todo&page=<?= $page + 1 ?>" class="page-btn">Next →</a>
+        <?php else: ?>
+            <span class="page-btn disabled">Next →</span>
+        <?php endif; ?>
+    </div>
+    <?php endif; ?>
 </main>
 </body>
 </html>
