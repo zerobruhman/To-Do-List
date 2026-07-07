@@ -9,12 +9,14 @@ class TodoModel {
         $database = new Database();
         $this->db = $database->conn;
     }
-    public function getAll(int $user_id, int $limit, int $offset) {
-        $query = "SELECT * FROM Todos WHERE user_id = ? LIMIT ? OFFSET ?";
+    public function getAll(int $user_id, int $limit, int $offset, string $search) {
+        $query = "SELECT * FROM Todos WHERE user_id = ? AND judul LIKE ? LIMIT ? OFFSET ?";
+        $search = "%{$search}%";
         $pernyataan = $this->db->prepare($query);
         $pernyataan->bind_param(
-            "iii",
+            "isii",
             $user_id,
+            $search,
             $limit,
             $offset
         );

@@ -17,8 +17,9 @@ class TodoController {
         $page = $_GET['page'] ?? 1;
         $limit = 5;
         $offset = ($page - 1) * $limit;
+        $search = $_GET['search'] ?? '';
 
-        $todos = $this->todomodel->getAll($user_id, $limit, $offset);
+        $todos = $this->todomodel->getAll($user_id, $limit, $offset, $search);
         $totalTodosperPage = count($todos);
         $totalTodos = $this->todomodel->countAll($user_id);
         $totalPages = ceil($totalTodos / $limit);
