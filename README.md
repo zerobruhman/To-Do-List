@@ -11,6 +11,7 @@ Aplikasi To-Do List sederhana berbasis PHP Native menggunakan pola MVC (Model Vi
 * Data Todo terpisah untuk setiap user
 * Struktur MVC sederhana
 * Pagination
+* Search Todo
 
 ---
 
@@ -147,7 +148,6 @@ Project ini dibuat untuk belajar:
 
 Beberapa fitur yang mungkin bisa ditambahkan:
 
-* Search Todo
 * Filter Status
 * Deadline Todo
 * Reminder
