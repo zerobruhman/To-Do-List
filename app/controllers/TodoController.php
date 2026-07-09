@@ -22,7 +22,8 @@ class TodoController {
         $todos = $this->todomodel->getAll($user_id, $limit, $offset, $search);
         $totalTodosperPage = count($todos);
         $totalTodos = $this->todomodel->countAll($user_id);
-        $totalPages = ceil($totalTodos / $limit);
+        $totalPageswithsearch = $this->todomodel->countSearch($user_id, $search);
+        $totalPages = ceil($totalPageswithsearch / $limit);
 
         require __DIR__ . "/../views/todo/index.php";
     }

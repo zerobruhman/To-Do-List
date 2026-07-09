@@ -5,6 +5,7 @@ $error = $error ?? null;
 $selesai   = count(array_filter($todos, fn($t) => $t['status'] === 'selesai'));
 $pending   = ($totalTodos ?? 0) - $selesai;
 $totalPages = $totalPages ?? 0;
+$totalPageswithsearch = $totalPageswithsearch ?? 0;
 $page = $page ?? 0;
 ?>
 <!DOCTYPE html>
@@ -89,7 +90,21 @@ $page = $page ?? 0;
             </form>
         </div>
     </div>
-
+    <!-- Search bar ygy -->
+    <div class="search-wrap">
+        <form action="index.php" method="GET">
+            <input type="hidden" name="action" value="todo">
+            <div class="search-inner">
+                <input name="search" type="text" class="form-input search-input"
+                    placeholder="Cari task..."
+                    value="<?= htmlspecialchars($search ?? '') ?>">
+                <button type="submit" class="btn-search">Cari</button>
+                <?php if (!empty($search)): ?>
+                    <a href="index.php?action=todo" class="btn-clear">✕</a>
+                <?php endif; ?> 
+            </div>
+        </form>
+    </div>
     <!-- Todo List -->
     <div class="list-card">
         <div class="list-header">
@@ -152,7 +167,7 @@ $page = $page ?? 0;
     <?php if ($totalPages > 1): ?>
     <div class="pagination">
         <?php if ($page > 1): ?>
-            <a href="index.php?action=todo&page=<?= $page - 1 ?>" class="page-btn">← Prev</a>
+            <a href="index.php?action=todo&page=<?= $page - 1 ?>&search=<?= urldecode($search ?? '') ?>" class="page-btn">← Prev</a>
         <?php else: ?>
             <span class="page-btn disabled">← Prev</span>
         <?php endif; ?>
@@ -160,7 +175,7 @@ $page = $page ?? 0;
         <span class="page-info">Halaman <?= $page ?> dari <?= $totalPages ?></span>
 
         <?php if ($page < $totalPages): ?>
-            <a href="index.php?action=todo&page=<?= $page + 1 ?>" class="page-btn">Next →</a>
+            <a href="index.php?action=todo&page=<?= $page + 1 ?>&search=<?= urldecode($search ?? '') ?>" class="page-btn">Next →</a>
         <?php else: ?>
             <span class="page-btn disabled">Next →</span>
         <?php endif; ?>

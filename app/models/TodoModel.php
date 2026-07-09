@@ -37,6 +37,15 @@ class TodoModel {
         $baris = $hasil->fetch_assoc();
         return (int) $baris['total'];
     }
+    public function countSearch($user_id, $search) {
+        $query = "SELECT COUNT(*) as total FROM Todos WHERE user_id = ? AND judul LIKE ?";
+        $pernyataan = $this->db->prepare($query);
+        $pernyataan->bind_param("is", $user_id, $search);
+        $pernyataan->execute();
+        $hasil = $pernyataan->get_result();
+        $baris = $hasil->fetch_assoc();
+        return (int) $baris['total'];
+    }
     public function createTodo(int $user_id, string $judul, string $deskripsi = '') {
         $query = "INSERT INTO Todos (user_id, judul, deskripsi) VALUES (
         ?, ?, ?
