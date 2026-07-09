@@ -9,12 +9,14 @@ class TodoModel {
         $database = new Database();
         $this->db = $database->conn;
     }
-    public function getAll(int $user_id, int $limit, int $offset) {
-        $query = "SELECT * FROM Todos WHERE user_id = ? LIMIT ? OFFSET ?";
+    public function getAll(int $user_id, int $limit, int $offset, string $search) {
+        $query = "SELECT * FROM Todos WHERE user_id = ? AND judul LIKE ? LIMIT ? OFFSET ?";
+        $search = "%{$search}%";
         $pernyataan = $this->db->prepare($query);
         $pernyataan->bind_param(
-            "iii",
+            "isii",
             $user_id,
+            $search,
             $limit,
             $offset
         );
@@ -30,6 +32,15 @@ class TodoModel {
         $query = "SELECT COUNT(*) as total FROM Todos WHERE user_id = ?";
         $pernyataan = $this->db->prepare($query);
         $pernyataan->bind_param("i", $user_id);
+        $pernyataan->execute();
+        $hasil = $pernyataan->get_result();
+        $baris = $hasil->fetch_assoc();
+        return (int) $baris['total'];
+    }
+    public function countSearch($user_id, $search) {
+        $query = "SELECT COUNT(*) as total FROM Todos WHERE user_id = ? AND judul LIKE ?";
+        $pernyataan = $this->db->prepare($query);
+        $pernyataan->bind_param("is", $user_id, $search);
         $pernyataan->execute();
         $hasil = $pernyataan->get_result();
         $baris = $hasil->fetch_assoc();

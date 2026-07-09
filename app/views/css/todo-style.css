@@ -496,6 +496,51 @@ body {
     font-size: 13px;
     color: var(--text3);
 }
+.search-wrap {
+    margin-bottom: 16px;
+}
+
+.search-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-input {
+    flex: 1;
+}
+
+.btn-search {
+    padding: 8px 18px;
+    background: var(--accent);
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+}
+
+.btn-search:hover { opacity: 0.88; }
+
+.btn-clear {
+    padding: 8px 12px;
+    background: var(--danger-dim);
+    border: 1px solid rgba(255,77,77,0.2);
+    border-radius: 7px;
+    color: var(--danger);
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.15s;
+}
+
+.btn-clear:hover {
+    background: rgba(255,77,77,0.18);
+    border-color: var(--danger);
+}
 /* ── Animations ── */
 @keyframes rowIn {
     from { opacity: 0; transform: translateY(6px); }
